@@ -46,7 +46,7 @@ button.ev-item:hover,.side .list button:hover,.add-btn:hover{transform:none}
 .cork::-webkit-scrollbar-thumb{background:rgba(60,35,10,.35)}
 .app{height:100vh;padding:40px 40px 40px 48px;display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:40px}
 .cal{display:flex;flex-direction:column;gap:16px;min-width:0;min-height:0;padding-top:8px}
-.head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding-bottom:16px;border-bottom:3px solid var(--navy)}
+.head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding-bottom:16px;border-bottom:3px solid var(--navy)}
 .title{display:flex;align-items:flex-end;gap:18px}
 .title h1{margin:0;font-size:72px;font-weight:700;line-height:.9;color:var(--navy)}
 .mlabel{display:flex;flex-direction:column;gap:2px;padding-bottom:2px}
@@ -138,6 +138,7 @@ button.ev-item:hover,.side .list button:hover,.add-btn:hover{transform:none}
 @media print{
   html,body{height:auto!important;overflow:visible!important;background:#FFFFFF}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .minis{display:none!important}
   .app{display:block;height:auto;padding:0}
   .side,.nav,.search,.ly-btn,.pr-btn,.ly-note,.tip,.mp,.backdrop,.mlabel .y::after,.hclock .clock,.hclock .date{display:none!important}
   .hclock .legend{display:flex!important;font-size:12px}
@@ -185,10 +186,28 @@ button.ev-item:hover,.side .list button:hover,.add-btn:hover{transform:none}
 .ly-btn i{width:14px;height:14px;border-radius:3px;border:2px dashed currentColor;display:inline-block}
 .ly-btn.on{background:#E2F200;border-color:#9AA800;color:#1B2430;box-shadow:0 0 0 4px rgba(226,242,0,.35)}
 .ly-note{white-space:nowrap;display:none;align-items:center;gap:8px;font-size:12px;color:#6B7400;font-weight:700}
-.hclock{display:flex;align-items:flex-end;gap:14px;padding-bottom:2px;flex:none}
-.hclock .clock{font-size:54px;font-weight:700;line-height:.9;color:var(--navy);letter-spacing:-1px;font-variant-numeric:tabular-nums}
+.hclock{display:flex;align-items:flex-end;gap:16px;padding-bottom:2px;flex:1;justify-content:center;min-width:0}
+#searchWrap{display:none!important}
+.tools{display:flex;gap:6px;align-items:center;padding-bottom:2px;margin-left:8px}
+.nav{gap:5px!important}
+.head .btn-icon,.head .mp-btn,.head .ly-btn{width:38px;height:38px;border-radius:19px}
+.head .btn-ghost{height:38px;padding:0 14px;font-size:14px}
+#mpBtn svg{width:26px;height:26px}
+#prBtn svg{width:28px;height:28px}
+.head .ly-btn{position:relative;padding:0;margin-left:0;justify-content:center;font-size:12px;font-weight:800;letter-spacing:-.5px}
+.head .ly-btn .st{position:absolute;top:-9px;right:-18px;font-size:9px;padding:1px 5px;border-radius:7px;white-space:nowrap}
+.minis{display:flex;gap:10px;align-items:flex-end;margin-bottom:-4px;flex:none}
+.mini2{width:124px;display:flex;flex-direction:column;gap:1px;cursor:pointer;padding:2px 6px;border-radius:8px;transition:background-color .12s ease}
+.mini2:hover{background:#EEF3FA}
+.mini2 b{font-size:11px;line-height:13px;color:#1F3A5F;display:flex;justify-content:space-between}
+.mini2 b small{font-weight:600;color:#8E97A1;font-size:10px}
+.mini2 .g{display:grid;grid-template-columns:repeat(7,1fr);grid-template-rows:repeat(7,10px);font-size:9px;line-height:10px;text-align:center;color:#4A5562;font-variant-numeric:tabular-nums}
+.mini2 .g .su{color:#C9302C}
+.mini2 .g .sa{color:#2F6FDE}
+.mini2 .g .w{color:#8E97A1;font-weight:700}
+.hclock .clock{font-size:34px;font-weight:700;line-height:.9;color:var(--navy);letter-spacing:-1px;font-variant-numeric:tabular-nums}
 .hclock .hd{display:flex;flex-direction:column;gap:5px;padding-bottom:2px}
-.hclock .date{font-size:15px;font-weight:600;color:var(--sub);white-space:nowrap}
+.hclock .date{font-size:13px;font-weight:600;color:var(--sub);white-space:nowrap}
 .hclock .legend{display:flex;gap:10px;font-size:12px;color:var(--muted);white-space:nowrap;padding-bottom:0}
 .hclock .legend span{display:inline-flex;align-items:center;gap:4px}
 .hclock .legend .dot{width:3px!important;height:11px!important}
@@ -579,9 +598,11 @@ body.popup .dialog{width:100%;max-width:none;height:100vh;border:none;border-rad
           <input id="searchInput" placeholder="일정 검색" maxlength="50" autocomplete="off">
           <button id="searchClear" type="button" aria-label="검색어 지우기">✕</button>
         </div>
-        <button type="button" class="ly-btn" id="lyBtn" aria-pressed="false"><i></i>작년 일정<span class="st" id="lySt"></span></button>
-        <button type="button" class="mp-btn pr-btn" id="prBtn" aria-label="인쇄"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#1F3A5F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V3.5h10V9"/><rect x="3.5" y="9" width="17" height="8" rx="2.5"/><path d="M7 14h10v6.5H7z" fill="#FFFFFF"/><circle cx="17" cy="12" r="1.1" fill="#F2B84B" stroke="none"/></svg></button>
-        <button type="button" class="mp-btn pr-btn dt-btn" id="dtBtn" aria-label="근무표 올리기"><svg width="100%" height="100%" viewBox="0 0 44 44" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 0A22 22 0 0 0 22 44z" fill="#1F3A5F"/><path d="M15 13.5a8.2 8.2 0 1 0 6 13A6.6 6.6 0 0 1 15 13.5z" fill="#F2B84B"/><path d="M9.5 11l.6 1.4 1.4.5-1.4.5-.6 1.4-.6-1.4-1.4-.5 1.4-.5z" fill="#FFE7A8"/><circle cx="19.6" cy="17.8" r="1" fill="#FFE7A8"/><path d="M27 13v5.5M30.3 13v5.5M33.6 13v5.5M27 18.5a3.3 3.3 0 0 0 6.6 0M30.3 21.8v9.5" stroke="#1F3A5F" stroke-width="2.1"/></svg></button>
+        <div class="tools">
+          <button type="button" class="ly-btn" id="lyBtn" aria-pressed="false">작년<span class="st" id="lySt"></span></button>
+          <button type="button" class="mp-btn pr-btn" id="prBtn" aria-label="인쇄"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#1F3A5F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V3.5h10V9"/><rect x="3.5" y="9" width="17" height="8" rx="2.5"/><path d="M7 14h10v6.5H7z" fill="#FFFFFF"/><circle cx="17" cy="12" r="1.1" fill="#F2B84B" stroke="none"/></svg></button>
+          <button type="button" class="mp-btn pr-btn dt-btn" id="dtBtn" aria-label="근무표 올리기"><svg width="100%" height="100%" viewBox="0 0 44 44" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 0A22 22 0 0 0 22 44z" fill="#1F3A5F"/><path d="M15 13.5a8.2 8.2 0 1 0 6 13A6.6 6.6 0 0 1 15 13.5z" fill="#F2B84B"/><path d="M9.5 11l.6 1.4 1.4.5-1.4.5-.6 1.4-.6-1.4-1.4-.5 1.4-.5z" fill="#FFE7A8"/><circle cx="19.6" cy="17.8" r="1" fill="#FFE7A8"/><path d="M27 13v5.5M30.3 13v5.5M33.6 13v5.5M27 18.5a3.3 3.3 0 0 0 6.6 0M30.3 21.8v9.5" stroke="#1F3A5F" stroke-width="2.1"/></svg></button>
+        </div>
         <input type="file" id="dtFile" accept=".xlsx,.xls" style="display:none">
       </div>
       <div class="hclock">
@@ -597,6 +618,7 @@ body.popup .dialog{width:100%;max-width:none;height:100vh;border:none;border-rad
           <span class="ly-note" id="lyNote"><span id="lyLabel"></span><span class="ly-seg"><button type="button" id="lyWeek">요일 맞춤</button><button type="button" id="lyDate">같은 날짜</button></span></span>
         </div>
       </div>
+      <div class="minis" id="minis"></div>
     </div>
     <div class="week"><span>SUN</span><span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span></div>
     <div class="grid" id="grid"></div>
@@ -809,9 +831,13 @@ async function load() {
   if (!state.key) { openKey(); return; }
   const g = gridRange();
   const t = todayDate();
-  const from = g.start < t ? g.start : t;
+  const pm = new Date(state.y, state.m - 1, 1);
+  const nm = new Date(state.y, state.m + 2, 1);
+  const g0 = g.start < pm ? g.start : pm;
+  const g1 = g.end > nm ? g.end : nm;
+  const from = g0 < t ? g0 : t;
   const ddEnd = addDays(t, 150);
-  const to = g.end > ddEnd ? g.end : ddEnd;
+  const to = g1 > ddEnd ? g1 : ddEnd;
   try {
     const results = await Promise.all([api('list', { start: ymd(from), end: ymd(to) }), api('getTodos'), api('getOrder'), api('getMemo'), api('getDuty').catch(() => ({ duty: null }))]);
     applyMemo(results[3].memo);
@@ -951,6 +977,51 @@ function renderHeader() {
   $('hYear').textContent = state.y + '년 ' + (state.m + 1) + '월';
   $('hMonth').textContent = state.m + 1;
   $('hEn').textContent = EN_MONTH[state.m].toUpperCase();
+  renderMinis();
+}
+
+function renderMinis() {
+  const box = $('minis');
+  if (!box) return;
+  box.replaceChildren();
+  const hol = new Set();
+  (state.events || []).forEach((ev) => {
+    if (ev.cal !== 'holiday') return;
+    let d = parseYmd(ev.start.slice(0, 10));
+    const last = lastDay(ev);
+    while (ymd(d) <= last) { hol.add(ymd(d)); d = addDays(d, 1); }
+  });
+  [-1, 1].forEach((off) => {
+    const dt = new Date(state.y, state.m + off, 1);
+    const y = dt.getFullYear();
+    const m = dt.getMonth();
+    const card = el('div', 'mini2');
+    card.setAttribute('role', 'button');
+    card.setAttribute('aria-label', y + '년 ' + (m + 1) + '월로 이동');
+    const h = el('b', '', (m + 1) + '월');
+    h.appendChild(el('small', '', String(y)));
+    card.appendChild(h);
+    const g = el('div', 'g');
+    WEEK.forEach((w, i) => g.appendChild(el('span', 'w' + (i === 0 ? ' su' : i === 6 ? ' sa' : ''), w)));
+    const first = dt.getDay();
+    for (let i = 0; i < first; i++) g.appendChild(el('span'));
+    const days = new Date(y, m + 1, 0).getDate();
+    for (let d = 1; d <= days; d++) {
+      const ds = y + '-' + pad(m + 1) + '-' + pad(d);
+      const wd = (first + d - 1) % 7;
+      g.appendChild(el('span', wd === 0 || hol.has(ds) ? 'su' : wd === 6 ? 'sa' : '', d));
+    }
+    card.appendChild(g);
+    card.addEventListener('click', () => {
+      if (state.mp) mpClose();
+      state.selAt = Date.now();
+      state.y = y;
+      state.m = m;
+      render();
+      load();
+    });
+    box.appendChild(card);
+  });
 }
 
 function mpClose() {
@@ -1619,7 +1690,7 @@ function shortDate(s) {
 function renderDay() {
   const t = todayDate();
   const ts = ymd(t);
-  $('today').textContent = (t.getMonth() + 1) + '월 ' + t.getDate() + '일 ' + WEEK[t.getDay()] + '요일';
+  $('today').textContent = (t.getMonth() + 1) + '월 ' + t.getDate() + '일';
   $('searchTools').style.display = state.search ? '' : 'none';
   $('searchClose').style.display = state.search ? '' : 'none';
   $('memoClose').style.display = state.memoMode ? '' : 'none';
