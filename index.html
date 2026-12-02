@@ -453,7 +453,7 @@ button.ev-item:hover{background:rgba(255,255,255,.13)}
 .ev-body{display:flex;flex-direction:column;gap:4px;min-width:0}
 .ev-title{font-size:16px;font-weight:500;line-height:1.4;word-break:keep-all;overflow-wrap:anywhere}
 .ev-sub{font-size:13px;color:var(--p-sub);line-height:1.4;overflow-wrap:anywhere}
-.add-btn{height:44px;border-radius:10px;border:1px dashed rgba(255,255,255,.4);background:transparent;color:var(--p-text);font-size:15px;font-weight:500;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;flex:none}
+.add-btn{height:32px;padding:0 12px;border-radius:8px;border:1px dashed rgba(255,255,255,.5);background:transparent;color:var(--p-text);font-size:13px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px;flex:none}
 .add-btn:hover{border-color:var(--p-text);background:rgba(255,255,255,.06)}
 .empty{font-size:15px;color:var(--p-muted)}
 .todos{flex:0 1 auto}
@@ -468,8 +468,8 @@ button.ev-item:hover{background:rgba(255,255,255,.13)}
 .todo-add{height:40px;padding:0 12px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:var(--p-text);font-size:15px;width:100%}
 .todo-add::placeholder{color:var(--p-muted)}
 .todo-add:focus{outline:none;border-color:var(--p-school)}
-body.searching .dd-hint,body.memoview .dd-hint,#dayAdd[style*="none"]+.dd-hint{display:none!important}
-.dd-hint{margin-top:-4px;text-align:center;font-size:11px;color:var(--p-muted,rgba(255,255,255,.5));flex:none}
+body.searching .dd-hint,body.memoview .dd-hint,body.reordering .dd-hint{display:none!important}
+.dd-hint{margin-top:-2px;text-align:left;font-size:11px;color:var(--p-muted,rgba(255,255,255,.5));flex:none}
 .dday{flex-direction:row;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;border-radius:14px;background:var(--gold);color:var(--text)}
 .dday .l{display:flex;flex-direction:row;align-items:baseline;gap:8px;min-width:0}
 .dday .k{display:none}
@@ -650,6 +650,7 @@ body.popup .dialog{width:100%;max-width:none;height:100vh;border:none;border-rad
       <div class="day-head">
         <div><span class="rel" id="dayRel"></span><h2 id="dayTitle">오늘 일정</h2></div>
         <div class="day-actions">
+          <button class="add-btn" id="dayAdd"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>일정 추가</button>
           <button class="btn-reorder" id="dayReorder" style="display:none"></button>
           <button class="btn-back" id="dayBack" style="display:none">오늘로</button>
           <button class="btn-back" id="searchClose" style="display:none">닫기</button>
@@ -666,7 +667,6 @@ body.popup .dialog{width:100%;max-width:none;height:100vh;border:none;border-rad
         <button class="range-chip" data-range="all">전체 (10년)</button>
       </div>
       <div class="list" id="todayList"></div>
-      <button class="add-btn" id="dayAdd"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>이 날에 일정 추가</button>
       <div class="dd-hint" id="ddHint" style="display:none">제목을 ! 로 시작하면 D-day 로 표시돼요</div>
     </div>
     <div class="card dday" id="dday"></div>
