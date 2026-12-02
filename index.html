@@ -468,6 +468,8 @@ button.ev-item:hover{background:rgba(255,255,255,.13)}
 .todo-add{height:40px;padding:0 12px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:var(--p-text);font-size:15px;width:100%}
 .todo-add::placeholder{color:var(--p-muted)}
 .todo-add:focus{outline:none;border-color:var(--p-school)}
+body.searching .dd-hint,body.memoview .dd-hint,#dayAdd[style*="none"]+.dd-hint{display:none!important}
+.dd-hint{margin-top:-4px;text-align:center;font-size:11px;color:var(--p-muted,rgba(255,255,255,.5));flex:none}
 .dday{flex-direction:row;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;border-radius:14px;background:var(--gold);color:var(--text)}
 .dday .l{display:flex;flex-direction:row;align-items:baseline;gap:8px;min-width:0}
 .dday .k{display:none}
@@ -665,6 +667,7 @@ body.popup .dialog{width:100%;max-width:none;height:100vh;border:none;border-rad
       </div>
       <div class="list" id="todayList"></div>
       <button class="add-btn" id="dayAdd"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>이 날에 일정 추가</button>
+      <div class="dd-hint" id="ddHint" style="display:none">제목을 ! 로 시작하면 D-day 로 표시돼요</div>
     </div>
     <div class="card dday" id="dday"></div>
     <div class="memo" id="memoCard">
@@ -2130,12 +2133,9 @@ function renderDday() {
     .filter((ev) => ev.cal !== 'holiday' && /^[!！★]/.test(ev.title) && ev.start.slice(0, 10) >= ts)
     .sort((a, b) => a.start.localeCompare(b.start))[0];
   const l = el('div', 'l');
-  if (!target) {
-    l.appendChild(el('span', 'k', '다가오는 일정'));
-    l.appendChild(el('span', 'd', '제목을 !로 시작하면 여기에 D-day가 표시됩니다'));
-    box.appendChild(l);
-    return;
-  }
+  box.style.display = target ? '' : 'none';
+  $('ddHint').style.display = target ? 'none' : '';
+  if (!target) return;
   const d = parseYmd(target.start.slice(0, 10));
   const diff = Math.round((d - todayDate()) / 86400000);
   l.appendChild(el('span', 'k', '다가오는 일정'));
