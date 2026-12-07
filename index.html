@@ -419,6 +419,14 @@ body.memoview .day-card{flex:1 1 auto}
 .memo-btn:hover{border-color:#3B2F12}
 .memo-text{flex:1;min-height:0;width:100%;resize:none;border:none;outline:none;background:repeating-linear-gradient(to bottom,transparent 0,transparent 25px,rgba(180,150,70,.25) 25px,rgba(180,150,70,.25) 26px);background-attachment:local;line-height:26px;padding:0;color:#3B2F12;font-size:15px;font-family:inherit;overflow-y:auto}
 .memo-text::placeholder{color:#9A8955}
+.memo .memo-text{overflow-y:scroll;padding-right:6px}
+.memo .memo-text::-webkit-scrollbar{width:10px}
+.memo .memo-text::-webkit-scrollbar-track{background:rgba(180,150,70,.15);border-radius:5px}
+.memo .memo-text::-webkit-scrollbar-thumb{background:#C9A24A;border-radius:5px;border:2px solid #FFF6D8}
+.memo .memo-text::-webkit-scrollbar-thumb:hover{background:#A98226}
+.memo-wrap{position:relative;flex:1;min-height:0;display:flex;flex-direction:column}
+.memo-more{position:absolute;left:0;right:14px;bottom:0;height:30px;pointer-events:none;display:none;align-items:flex-end;justify-content:center;background:linear-gradient(to bottom,rgba(255,246,216,0),#FFF6D8 85%);font-size:11px;font-weight:700;color:#9A7A2A}
+.memo-wrap.over .memo-more{display:flex}
 .memo-view{white-space:pre-line;overflow-wrap:anywhere}
 .memo-foot{font-size:11px;color:#6B5B30;text-align:right;flex:none;min-height:14px}
 .memo-tag{font-size:11px;font-weight:700;padding:1px 6px;border-radius:4px;background:#FFF0C2;color:#7A5A00;flex:none}
@@ -680,8 +688,11 @@ body.popup .dialog{width:100%;max-width:none;height:100vh;border:none;border-rad
         <button class="memo-btn" id="memoFindBtn" type="button">메모 찾기</button>
       </div>
       <label class="sr" for="memoText">메모</label>
-      <textarea class="memo-text" id="memoText" maxlength="2000" placeholder="급하게 적어둘 내용을 쓰세요 (자동 저장)"></textarea>
-      <div class="memo-text memo-view" id="memoView" style="display:none"></div>
+      <div class="memo-wrap" id="memoWrap">
+        <textarea class="memo-text" id="memoText" maxlength="2000" placeholder="급하게 적어둘 내용을 쓰세요 (자동 저장)"></textarea>
+        <div class="memo-text memo-view" id="memoView" style="display:none"></div>
+        <span class="memo-more">▼ 아래로 스크롤해서 더 보기</span>
+      </div>
       <span class="memo-foot" id="memoFoot"></span>
     </div>
     <div class="foot" id="foot"><i class="dot"></i><span id="footText">불러오는 중…</span><button id="refresh">새로고침</button></div>
@@ -1975,6 +1986,13 @@ async function fetchMemoDay(ds) {
   }
 }
 
+function memoOver() {
+  const w = $('memoWrap');
+  if (!w) return;
+  const t = $('memoText').style.display === 'none' ? $('memoView') : $('memoText');
+  w.classList.toggle('over', t.scrollHeight - t.scrollTop - t.clientHeight > 4);
+}
+
 function bindMemo(ds) {
   if (state.memoDate === ds) return;
   if (state.memoDirty && state.memoDate) saveMemo();
@@ -1994,6 +2012,7 @@ function bindMemo(ds) {
   ta.placeholder = '이 날 메모를 쓰세요 (자동 저장)';
   ta.value = rec && rec.text ? rec.text : '';
   $('memoFoot').textContent = rec && rec.error ? '불러오기 실패: ' + rec.error : rec && rec.at ? '저장됨 · ' + rec.at : '';
+  requestAnimationFrame(memoOver);
 }
 
 function renderMemoCard(ds) {
@@ -2944,6 +2963,8 @@ $('memoText').addEventListener('input', () => {
   memoTimer = setTimeout(saveMemo, 1200);
 });
 $('memoText').addEventListener('blur', () => { if (state.memoDirty) saveMemo(); });
+['memoText', 'memoView'].forEach((id) => { $(id).addEventListener('scroll', memoOver); $(id).addEventListener('input', memoOver); });
+window.addEventListener('resize', memoOver);
 $('memoListBtn').addEventListener('click', () => openMemoMode('list'));
 $('memoFindBtn').addEventListener('click', () => openMemoMode('find'));
 $('memoClose').addEventListener('click', closeMemoMode);
